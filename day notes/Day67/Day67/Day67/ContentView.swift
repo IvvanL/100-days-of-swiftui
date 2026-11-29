@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var filterIntensity = 0.5
     @State private var selectedItem: PhotosPickerItem?
     @State private var showingFilters = false
+    @State private var radiusIntensity = 50.0
     
     @AppStorage("FilterCount") var filterCount = 0
     @Environment(\.requestReview) var requestReview
@@ -47,7 +48,13 @@ struct ContentView: View {
                     Text("Intensity")
                     Slider(value: $filterIntensity)
                         .onChange(of: filterIntensity, applyProcessing)
-                        .disabled(processedImage == nil)
+                        .disabled(processedImage == nil || (!currentFilter.inputKeys.contains(kCIInputIntensityKey) && !currentFilter.inputKeys.contains(kCIInputScaleKey)))
+                }
+                HStack {
+                    Text("Radius")
+                    Slider(value: $radiusIntensity, in: 0...100)
+                        .onChange(of: radiusIntensity, applyProcessing)
+                        .disabled(processedImage == nil || !currentFilter.inputKeys.contains(kCIInputRadiusKey))
                 }
                 
                 HStack {
@@ -71,6 +78,9 @@ struct ContentView: View {
                 Button("Sepia Tone") { setFilter(CIFilter.sepiaTone() )}
                 Button("Unsharp Mask") { setFilter(CIFilter.unsharpMask() )}
                 Button("Vignette") { setFilter(CIFilter.vignette() )}
+                Button("Bloom") { setFilter(CIFilter.bloom() )}
+                Button("Comic Effect") { setFilter(CIFilter.comicEffect() )}
+                Button("Photo Effect Noir") { setFilter(CIFilter.photoEffectNoir() )}
                 Button("Cancel", role: .cancel) { }
             }
         }
@@ -97,7 +107,7 @@ struct ContentView: View {
         if inputKeys.contains(kCIInputIntensityKey) {
             currentFilter.setValue(filterIntensity, forKey: kCIInputIntensityKey) }
         if inputKeys.contains(kCIInputRadiusKey) {
-            currentFilter.setValue(filterIntensity * 200, forKey: kCIInputRadiusKey) }
+            currentFilter.setValue(radiusIntensity, forKey: kCIInputRadiusKey) }
         if inputKeys.contains(kCIInputScaleKey) {
             currentFilter.setValue(filterIntensity * 10, forKey: kCIInputScaleKey) }
         
