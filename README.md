@@ -81,8 +81,8 @@ My progress through [Paul Hudson's 100 Days of SwiftUI](https://www.hackingwiths
 | Day 66 | Project 13 - Instafilter (Part 5) | ✅ |
 | Day 67 | Project 13 - Instafilter (Part 6) | ✅ |
 | Day 68 | Project 14 - Bucket List (Part 1) | ✅ |
-| Day 69 | Project 14 - Bucket List (Part 2) | 🔄 |
-| Day 70 | Project 14 - Bucket List (Part 3) | ⏳ |
+| Day 69 | Project 14 - Bucket List (Part 2) | ✅ |
+| Day 70 | Project 14 - Bucket List (Part 3) | 🔄 |
 | Day 71 | Project 14 - Bucket List (Part 4) | ⏳ |
 | Day 72 | Project 14 - Bucket List (Part 5) | ⏳ |
 | Day 73 | Project 14 - Bucket List (Part 6) | ⏳ |
